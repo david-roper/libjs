@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  afterFirstDollar,
   camelToSnakeCase,
   capitalize,
   format,
@@ -90,5 +91,14 @@ describe('indentLines', () => {
     const input = '\n\nHello\n\nWorld\n';
     const expected = '  \n  \n  Hello\n  \n  World\n  ';
     expect(indentLines(input, 2)).toBe(expected);
+  });
+});
+
+describe('afterFirstDollar', () => {
+  it('Return the string after a $', () => {
+    expect(afterFirstDollar('hello$test')).toBe('test');
+  });
+  it('Return string after the first $', () => {
+    expect(afterFirstDollar('hello$test$testAgain')).toBe('test$testAgain');
   });
 });
