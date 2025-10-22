@@ -36,3 +36,11 @@ export function format(s: string, ...args: Exclude<Primitive, symbol>[]): string
 export function indentLines(s: string, count: number): string {
   return s.replace(/^/gm, ' '.repeat(count));
 }
+
+export function afterFirstDollar(str: string): string {
+  if (!str) return str;
+  const match = /\$(.*)/.exec(str);
+  if (!match) return str;
+  if (!match[1]) return str;
+  return match[1];
+}
